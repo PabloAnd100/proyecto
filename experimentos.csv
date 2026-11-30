@@ -1,1 +1,2 @@
-exp_id,fecha,autor,modelo,validacion,metrica_cv,score_publico,notas
+experimento,modelo,validacion,features,oof_rmse,oof_mae,fold_rmse_mean,fold_rmse_std,fold_mae_mean,fold_mae_std,archivo_prediccion
+02_baseline_ridge_gkf5,SimpleImputer(median) + StandardScaler + Ridge(alpha=1.0),"GroupKFold(n_splits=5) por well_id, evaluado en is_post_ps","MD,X,Y,Z,GR,tvt_last_known,dz_from_last_known",15.7069,11.2433,15.6636,1.2851,11.2427,0.6802,submission_baseline_ridge.csv
