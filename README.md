@@ -20,7 +20,7 @@ python datos/descargar.py
 
 ## Declaración de uso de IA
 - **Herramientas utilizadas:** Gemini.
-- **En qué partes se usó:** generación de la estructura base del repositorio, configuración de `.gitignore` y plantillas iniciales de documentación/scripts.
+- **En qué partes se usó:** generación de la estructura base del repositorio, configuración de `.gitignore`, plantillas iniciales de documentación/scripts e instrucciones para cumplir los pasos solicitados en las libretas.
 - **Validación:** todo el código, los experimentos de modelado y los envíos fueron revisados, ejecutados y validados por el autor.
 
 ## Licencia
@@ -52,4 +52,4 @@ Este proyecto se distribuye bajo licencia MIT. Consulta el archivo `LICENSE`.
 - **Reproducibilidad y flujo limpio:** Ejecución de extremo a extremo con `SEED = 42`, carga segura de datos sin columnas prohibidas (`ANCC`, `ASTNU`, `ASTNL`, `EGFDU`, `EGFDL`, `BUDA`) y cálculo de los 15 atributos sin fuga de información.
 - **Modelo final validado:** Arquitectura híbrida `Ridge(alpha=100.0)` (tendencia global) + `HistGradientBoostingRegressor` sobre residuos (`max_depth=4`, `learning_rate=0.03`, `min_samples_leaf=200`, `l2_regularization=10.0`) bajo `GroupKFold(n_splits=5)` por `well_id` evaluado en `is_post_ps`.
 - **Resultados fuera de muestra:** `OOF RMSE = 14.5750` | `OOF MAE = 10.3050` (promedio por *fold*: `RMSE = 14.5350 ± 1.1933`, `MAE = 10.3047 ± 0.6115`).
-- **Archivo de envío (`submission_final.csv`):** Generado promediando los 5 *folds* en la zona post-PS de prueba y alineado por clave `id` (`<well_id>_<row_idx>`) con `sample_submission.csv` (14,151 filas, columnas `id,tvt`, sin valores nulos ni infinitos).
+- **Archivo de envío (`submission.csv`):** Generado promediando los 5 *folds* en la zona post-PS de prueba y alineado por clave `id` (`<well_id>_<row_idx>`) con `sample_submission.csv` (14,151 filas, columnas `id,tvt`, sin valores nulos ni infinitos).
