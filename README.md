@@ -47,3 +47,9 @@ Este proyecto se distribuye bajo licencia MIT. Consulta el archivo `LICENSE`.
   - `03_ridge100_fe15_gkf5` (`Ridge(alpha=100.0)` con 15 atributos): `OOF RMSE = 14.8878` | `OOF MAE = 10.5834` (promedio por *fold*: `RMSE = 14.8317 ± 1.4256`, `MAE = 10.5828 ± 0.7196`).
 - **Mejor modelo (`03_ridge100_hgb_res_gkf5`):** Enfoque híbrido donde `Ridge(alpha=100.0)` estima la tendencia global y un `HistGradientBoostingRegressor` (`max_depth=4`, `l2_regularization=10.0`) corrige los residuos no lineales, alcanzando `OOF RMSE = 14.5747` | `OOF MAE = 10.3207` (promedio por *fold*: `RMSE = 14.5358 ± 1.1758`, `MAE = 10.3204 ± 0.5878`).
 - **Bitácora y entrega:** Todos los experimentos quedaron registrados en `experimentos.csv` y se generó la predicción validada en `submission_03_ridge100_hgb_res.csv` (14,151 filas alineadas por `id` en columnas `id,tvt` sin valores nulos ni infinitos).
+
+## Pipeline y envío final (`04-envio-final.ipynb`)
+- **Reproducibilidad y flujo limpio:** Ejecución de extremo a extremo con `SEED = 42`, carga segura de datos sin columnas prohibidas (`ANCC`, `ASTNU`, `ASTNL`, `EGFDU`, `EGFDL`, `BUDA`) y cálculo de los 15 atributos sin fuga de información.
+- **Modelo final validado:** Arquitectura híbrida `Ridge(alpha=100.0)` (tendencia global) + `HistGradientBoostingRegressor` sobre residuos (`max_depth=4`, `learning_rate=0.03`, `min_samples_leaf=200`, `l2_regularization=10.0`) bajo `GroupKFold(n_splits=5)` por `well_id` evaluado en `is_post_ps`.
+- **Resultados fuera de muestra:** `OOF RMSE = 14.5750` | `OOF MAE = 10.3050` (promedio por *fold*: `RMSE = 14.5350 ± 1.1933`, `MAE = 10.3047 ± 0.6115`).
+- **Archivo de envío (`submission_final.csv`):** Generado promediando los 5 *folds* en la zona post-PS de prueba y alineado por clave `id` (`<well_id>_<row_idx>`) con `sample_submission.csv` (14,151 filas, columnas `id,tvt`, sin valores nulos ni infinitos).
